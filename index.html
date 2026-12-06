@@ -1,45 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Surprise you? Okay. Pick one.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{--ink:#2b2140;--cream:#fff6e8;--pink:#ff5d8f;--sun:#ffc531;--teal:#18b8a6;--plum:#6c3bd1}
-  *{box-sizing:border-box;margin:0}
-  body{font-family:'Fredoka','Cairo',system-ui,sans-serif;color:var(--ink);background:var(--cream);
-    background-image:radial-gradient(circle at 12% 8%,#ffe0ec 0,transparent 38%),radial-gradient(circle at 92% 92%,#d9f6f1 0,transparent 40%);
-    min-height:100vh;padding:28px 16px 48px;display:flex;justify-content:center}
-  main{width:100%;max-width:560px}
-  h1{font-size:2rem;line-height:1.1;text-align:center;font-weight:700}
-  h1 span{color:var(--pink)}
-  .lead{text-align:center;margin:10px 0 24px;font-size:1.05rem;opacity:.8}
-  .screen{display:none;animation:pop .35s ease}
-  .screen.on{display:block}
-  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-  .card{display:block;width:100%;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:22px;
-    padding:14px 14px 18px;margin-bottom:18px;box-shadow:6px 6px 0 var(--ink);cursor:pointer;font:inherit;color:inherit;
-    transition:transform .15s,box-shadow .15s}
-  .card:hover,.card:focus-visible{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink);outline:none}
-  .card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
-  .card h2{font-size:1.45rem;margin-top:6px}
-  .card p{opacity:.75;margin-top:4px;font-size:.98rem}
-  .ar{font-family:'Cairo',sans-serif;font-weight:800;direction:rtl;unicode-bidi:isolate}
-  .art{height:210px;display:flex;align-items:center;justify-content:center;border-radius:14px;overflow:hidden}
-  .art svg{width:100%;height:100%}
-  .past{background:#ffe9c9;position:relative}
-  .polaroid{position:absolute;background:#fff;padding:8px 8px 22px;box-shadow:0 4px 10px #0003;width:128px}
-  .polaroid img{width:100%;display:block;height:140px;object-fit:cover;object-position:top;filter:sepia(.55) contrast(1.05)}
-  .polaroid.a{left:calc(50% - 138px);top:14px;transform:rotate(-7deg)}
-  .polaroid.b{left:calc(50% + 6px);top:22px;transform:rotate(6deg)}
-  .polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:44px;height:16px;background:#ffd36b99;transform:translateX(-50%) rotate(-3deg)}
-  .tag{position:absolute;bottom:6px;left:0;right:0;font-weight:600;font-size:.8rem;opacity:.7}
-  .back{display:block;margin:6px auto 0;background:none;border:0;font:inherit;text-decoration:underline;opacity:.6;cursor:pointer;color:inherit}
-  .done{text-align:center;padding-top:20px}
-  .done .big{font-size:4rem}
-  .done h2{font-size:1.9rem;margin:8px 0}
   .done p{font-size:1.1rem;opacity:.85;max-width:420px;margin:6px auto}
   svg text{font-family:'Fredoka',system-ui,sans-serif}
   .conf{position:fixed;top:-20px;font-size:1.6rem;animation:fall linear forwards;pointer-events:none;z-index:9}
@@ -48,11 +6,9 @@
 </head>
 <body>
 <main>
-
 <!-- SCREEN 1: the big choice -->
 <section class="screen on" id="s-start">
   <h1>You said <span>“surprise me.”</span><br>Okay. Your move.</h1>
-
   <button class="card" onclick="pickMain('past')">
     <div class="art past">
       <div class="polaroid a"><img src="img/her_photo.jpg" alt="Her, back then"></div>
@@ -61,7 +17,6 @@
     </div>
     <h2>Blast from the Past</h2>
   </button>
-
   <button class="card" onclick="pickMain('adventure')">
     <div class="art" style="background:#d8f1ff">
       <svg viewBox="0 0 300 220" aria-label="Us on a rollercoaster">
@@ -90,12 +45,11 @@
     <h2><span class="ar">إحنا ولاد النهاردة،</span><br>let's go on a new adventure</h2>
   </button>
 </section>
-
 <!-- SCREEN 2: cuisine (only after "adventure") -->
 <section class="screen" id="s-cuisine">
   <h1>Ooh, <span>adventurous.</span><br>What are we eating?</h1>
   <p class="lead">Pick a flavour. I'll handle the rest.</p>
-
+  <div class="row">
   <button class="card" onclick="pickCuisine('Italian')">
     <div class="art" style="background:#d9efff">
       <svg viewBox="0 0 300 220" aria-label="Us on the Leaning Tower of Pisa">
@@ -119,7 +73,6 @@
     </div>
     <h2>Italian</h2><p>Pasta, pizza, and tower-holding duties.</p>
   </button>
-
   <button class="card" onclick="pickCuisine('Asian')">
     <div class="art" style="background:#ffe3ec">
       <svg viewBox="0 0 300 220" aria-label="Us at a pagoda in front of Mount Fuji">
@@ -142,7 +95,6 @@
     </div>
     <h2>Asian</h2><p>Sushi, noodles, dumplings, zero regrets.</p>
   </button>
-
   <button class="card" onclick="pickCuisine('International mix')">
     <div class="art" style="background:#fff0b8">
       <svg viewBox="0 0 300 220" aria-label="Us around a globe wearing sunglasses: Mr. Worldwide">
@@ -162,9 +114,9 @@
     </div>
     <h2>International mix</h2><p>Mr. Worldwide mode: a bit of everything.</p>
   </button>
+  </div>
   <button class="back" onclick="go('s-start')">← back</button>
 </section>
-
 <!-- SCREEN 3: confirmation -->
 <section class="screen" id="s-done">
   <div class="done">
@@ -174,13 +126,11 @@
     <p style="margin-top:18px;font-size:.9rem;opacity:.55">(I just got the notification. No take-backs.)</p>
   </div>
 </section>
-
 </main>
 <script>
   // ntfy.sh topic: install the ntfy app, subscribe to this exact topic name.
   const NTFY_TOPIC = "shalaby-dinner-14ae093ff4ca";
   const NTFY_URL = "https://ntfy.sh/" + NTFY_TOPIC;
-
   function notify(msg){
     try { fetch(NTFY_URL,{method:"POST",body:msg,mode:"no-cors"}); } catch(e){}
   }
